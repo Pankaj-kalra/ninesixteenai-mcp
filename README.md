@@ -32,6 +32,29 @@ ffmpeg is downloaded for you the first time.
 
 ## Set up
 
+### The easy way: let your AI set it up
+
+Works in AI apps that can run commands on your computer, like Claude Code, Codex, Cursor, Antigravity and Gemini CLI. Send this to your AI:
+
+```
+Set up this MCP for me: https://github.com/Pankaj-kalra/ninesixteenai-mcp
+Read the README, run the setup check, and add it to this app.
+```
+
+Allow the commands when it asks, then restart the app.
+
+<details><summary>Notes for AI agents</summary>
+
+1. Don't clone this repository. The app starts the server with `npx`.
+2. Check that `node --version` is 20 or newer and that Google Chrome or Microsoft Edge is installed. If something is missing, ask the user before you install it.
+3. Run `npx -y github:Pankaj-kalra/ninesixteenai-mcp --setup`. The first run can take a few minutes. It ends with "Ready" and exit code 0, or says what is missing.
+4. Add the server to the app you are running in, for all projects, with the matching section below. If a config file already exists, add to it and keep everything that is there.
+5. Tell the user to restart the app, and that they can then ask for a Short with the full path of a video.
+
+</details>
+
+### Do it yourself
+
 **1. Prepare your computer.** Run this once in a terminal and wait until it says "Ready". It downloads the video tools (about 150 MB) and checks that everything works.
 
 ```
