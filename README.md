@@ -2,7 +2,11 @@
 
 Turn wide videos into vertical Shorts, Reels and TikToks by asking your AI. Free, no account, no watermark. Your video never leaves your computer.
 
-> "Make 3 Shorts from D:\Videos\match.mp4. Follow the players and put the title 'Red vs Blue' on top."
+**Example of what you can ask your AI:**
+
+> "Make 3 Shorts from my football video. Follow the players and put the title 'Red vs Blue' on top."
+
+Your AI needs to know where your video is, so add the video's location to your message. [How to copy it](#try-it)
 
 ![Frames from a finished Short: the AI follows the karts, then switches to Split Screen](docs/example.jpg)
 
@@ -185,7 +189,14 @@ Look for MCP in the app's settings. Most apps use the same format as Claude Desk
 
 ## Try it
 
-- "Look at this video and suggest 3 good moments for Shorts: /Users/me/podcast.mp4"
+First copy the location of your own video:
+
+- **Windows:** right-click the video and choose "Copy as path"
+- **Mac:** right-click the video, hold the Option key and choose "Copy ... as Pathname"
+
+Paste it into your message and say what you want, for example:
+
+- "Look at this video and suggest 3 good moments for Shorts."
 - "Cut this video into 60-second parts with a blurred background and 'Part 1/5' labels."
 - "Make a Split Screen Short from 1:20 to 1:50. Add my logo in the corner and quiet music."
 
