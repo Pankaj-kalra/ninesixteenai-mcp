@@ -1,23 +1,43 @@
 // Native ffmpeg: finding it, reading media info, and running the commands the page asks for.
 import { spawn, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
+const works = (p) => {
+  const r = spawnSync(p, ['-hide_banner', '-encoders'], { encoding: 'utf8', windowsHide: true })
+  return r.status === 0 && /libx264/.test(r.stdout)
+}
+/** npm 12 no longer lets a package download files while it installs, so ffmpeg-static's download runs here, once. */
+const download = (script) =>
+  new Promise((resolve) => {
+    console.error('[ninesixteen] Downloading ffmpeg (only the first time)…')
+    const p = spawn(process.execPath, [script], { cwd: path.dirname(script), windowsHide: true, stdio: ['ignore', 'ignore', 'inherit'] })
+    p.on('error', () => resolve(false))
+    p.on('close', (code) => resolve(code === 0))
+  })
+
 let found = null
-/** FFMPEG_PATH, then the copy installed with this package, then the one on this computer. */
-export async function ffmpegPath() {
-  if (found) return found
-  const tries = [process.env.FFMPEG_PATH]
-  try {
-    tries.push((await import('ffmpeg-static')).default)
-  } catch { /* not installed: use the computer's own */ }
-  tries.push('ffmpeg')
-  for (const p of tries) {
-    if (!p) continue
-    const r = spawnSync(p, ['-hide_banner', '-encoders'], { encoding: 'utf8', windowsHide: true })
-    if (r.status === 0 && /libx264/.test(r.stdout)) return (found = p)
+async function find() {
+  if (process.env.FFMPEG_PATH) {
+    if (works(process.env.FFMPEG_PATH)) return process.env.FFMPEG_PATH
+    throw new Error('FFMPEG_PATH does not point to a working ffmpeg with the x264 encoder.')
   }
-  throw new Error('ffmpeg was not found. Install it from https://ffmpeg.org/download.html, or set FFMPEG_PATH to the program file.')
+  let own = null
+  try {
+    own = createRequire(import.meta.url).resolve('ffmpeg-static/install.js')
+  } catch { /* not installed */ }
+  const bin = own && (await import('ffmpeg-static')).default
+  if (bin && works(bin)) return bin
+  if (works('ffmpeg')) return 'ffmpeg'
+  if (own && (await download(own)) && works(bin)) return bin
+  throw new Error('ffmpeg was not found and could not be downloaded. Install it from https://ffmpeg.org/download.html, or set FFMPEG_PATH to the program file.')
+}
+/** FFMPEG_PATH, then the copy that belongs to this package, then the one on this computer, then a download. */
+export function ffmpegPath() {
+  found ??= find()
+  found.catch(() => (found = null))
+  return found
 }
 
 /** Runs ffmpeg. onLine gets progress lines as they come; the result has every line. */

@@ -5,6 +5,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import fs from 'node:fs'
 import { z } from 'zod'
 import { closeBrowser } from './browser.js'
+import { ffmpegPath } from './ffmpeg.js'
 import { cancelAll, getJob, startJob, waitFor } from './jobs.js'
 import { optionsShape, videoPath } from './schema.js'
 import * as studio from './studio.js'
@@ -52,13 +53,13 @@ const safe = (fn) => async (args, extra) => {
 const readOnly = { readOnlyHint: true, openWorldHint: false }
 
 server.registerTool('video_info', { title: 'Video info', description: 'Length, size, frame rate and sound of a video file.', inputSchema: { video: videoPath }, annotations: readOnly },
-  safe(async ({ video }) => ({ content: [text(await studio.info(video))] })))
+  safe(({ video }, extra) => runJob('video_info', async () => ({ content: [text(await studio.info(video))] }), extra)))
 
 server.registerTool('view_frames', {
   title: 'Look at the video', description: 'Returns still pictures of the ORIGINAL video, so you can see what happens in it and choose good moments.',
   inputSchema: { video: videoPath, times: z.array(z.number().min(0)).max(12).optional().describe('Seconds to look at'), count: z.number().int().min(1).max(12).default(8).describe('Without times: this many pictures spread over the whole video') },
   annotations: readOnly,
-}, safe(async ({ video, times, count }) => ({ content: pictures(await studio.frames(video, times, count), 'Original video at') })))
+}, safe(({ video, times, count }, extra) => runJob('view_frames', async () => ({ content: pictures(await studio.frames(video, times, count), 'Original video at') }), extra)))
 
 server.registerTool('analyze_video', {
   title: 'AI scan', description: 'The AI looks through the video on this computer: scenes, camera cuts, people and things it sees, the layout it suggests for every scene, and an empty start or end. preview_shorts and make_shorts reuse the scan.',
@@ -111,3 +112,5 @@ process.stdin.on('end', leave)
 process.on('SIGINT', leave)
 process.on('SIGTERM', leave)
 await server.connect(new StdioServerTransport())
+// Get ffmpeg ready in the background; a tool that needs it waits, and reports the problem if there is one.
+ffmpegPath().catch(() => {})

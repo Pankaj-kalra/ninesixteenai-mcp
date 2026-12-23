@@ -26,9 +26,8 @@ It does not write captions, choose the best moments by itself, or post your vide
 
 - [Node.js](https://nodejs.org) 20 or newer
 - Google Chrome or Microsoft Edge
-- [Git](https://git-scm.com)
 
-ffmpeg is downloaded for you during installation.
+ffmpeg is downloaded for you the first time.
 
 ## Set up
 
@@ -39,7 +38,7 @@ ffmpeg is downloaded for you during installation.
   "mcpServers": {
     "ninesixteen": {
       "command": "npx",
-      "args": ["-y", "github:Pankaj-kalra/ninesixteen-mcp"]
+      "args": ["-y", "ninesixteen-mcp"]
     }
   }
 }
@@ -48,10 +47,10 @@ ffmpeg is downloaded for you during installation.
 **Claude Code:**
 
 ```
-claude mcp add ninesixteen -- npx -y github:Pankaj-kalra/ninesixteen-mcp
+claude mcp add ninesixteen -- npx -y ninesixteen-mcp
 ```
 
-The first start downloads about 120 MB and can take a few minutes. If your app gives up waiting, run `npx -y github:Pankaj-kalra/ninesixteen-mcp` once in a terminal, wait until it stops downloading, close it with Ctrl+C, and restart the app.
+The first start downloads about 120 MB and can take a few minutes. If your app gives up waiting, run `npx -y ninesixteen-mcp` once in a terminal, wait until it stops downloading, close it with Ctrl+C, and restart the app.
 
 ## Try it
 
