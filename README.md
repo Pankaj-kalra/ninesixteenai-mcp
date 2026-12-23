@@ -26,6 +26,7 @@ It does not write captions, choose the best moments by itself, or post your vide
 
 - [Node.js](https://nodejs.org) 20 or newer
 - Google Chrome or Microsoft Edge
+- [Git](https://git-scm.com)
 
 ffmpeg is downloaded for you the first time.
 
@@ -34,8 +35,10 @@ ffmpeg is downloaded for you the first time.
 **1. Prepare your computer.** Run this once in a terminal and wait until it says "Ready". It downloads the video tools (about 150 MB) and checks that everything works.
 
 ```
-npx -y ninesixteenai-mcp --setup
+npx -y github:Pankaj-kalra/ninesixteenai-mcp --setup
 ```
+
+If npm 12 says "Refusing to fetch", run `npm config set allow-git all` first. This won't be needed once the package is on npm.
 
 **2. Connect your AI app.** Open yours below.
 
@@ -48,7 +51,7 @@ Open Settings → Developer and click Edit Config. Add this to `claude_desktop_c
   "mcpServers": {
     "ninesixteenai": {
       "command": "npx",
-      "args": ["-y", "ninesixteenai-mcp"]
+      "args": ["-y", "github:Pankaj-kalra/ninesixteenai-mcp"]
     }
   }
 }
@@ -58,7 +61,7 @@ Open Settings → Developer and click Edit Config. Add this to `claude_desktop_c
 <details><summary><b>Claude Code</b></summary>
 
 ```
-claude mcp add --scope user ninesixteenai -- npx -y ninesixteenai-mcp
+claude mcp add --scope user ninesixteenai -- npx -y github:Pankaj-kalra/ninesixteenai-mcp
 ```
 
 Start Claude Code and type `/mcp` to check it.
@@ -71,7 +74,7 @@ Add this at the end of `.codex/config.toml` in your home folder, then restart th
 ```toml
 [mcp_servers.ninesixteenai]
 command = "npx"
-args = ["-y", "ninesixteenai-mcp"]
+args = ["-y", "github:Pankaj-kalra/ninesixteenai-mcp"]
 startup_timeout_sec = 120
 ```
 
@@ -86,7 +89,7 @@ Add this to `.cursor/mcp.json` in your home folder (create the file if it isn't 
     "ninesixteenai": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "ninesixteenai-mcp"]
+      "args": ["-y", "github:Pankaj-kalra/ninesixteenai-mcp"]
     }
   }
 }
@@ -102,7 +105,7 @@ Open Plugins → Installed, scroll to MCP Servers and click Copy Config File Pat
   "mcpServers": {
     "ninesixteenai": {
       "command": "npx",
-      "args": ["-y", "ninesixteenai-mcp"]
+      "args": ["-y", "github:Pankaj-kalra/ninesixteenai-mcp"]
     }
   }
 }
@@ -121,14 +124,14 @@ Add this to `.dsh/cordis.patch.yml` in your home folder (create the file if it i
         serverName: ninesixteenai
         transport: stdio
         command: npx
-        args: ['-y', 'ninesixteenai-mcp']
+        args: ['-y', 'github:Pankaj-kalra/ninesixteenai-mcp']
 ```
 
 </details>
 <details><summary><b>Gemini CLI</b></summary>
 
 ```
-gemini mcp add --scope user ninesixteenai npx -- -y ninesixteenai-mcp
+gemini mcp add --scope user ninesixteenai npx -- -y github:Pankaj-kalra/ninesixteenai-mcp
 ```
 
 Start Gemini CLI and type `/mcp` to check it.
@@ -144,7 +147,7 @@ Open the Command Palette, run "MCP: Open User Configuration", add this and save 
     "ninesixteenai": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "ninesixteenai-mcp"]
+      "args": ["-y", "github:Pankaj-kalra/ninesixteenai-mcp"]
     }
   }
 }
@@ -153,7 +156,7 @@ Open the Command Palette, run "MCP: Open User Configuration", add this and save 
 </details>
 <details><summary><b>Another app</b></summary>
 
-Look for MCP in the app's settings. Most apps use the same format as Claude Desktop above. If it asks for single fields: the type is STDIO, the command is `npx` and the arguments are `-y ninesixteenai-mcp`. The app must run on your computer.
+Look for MCP in the app's settings. Most apps use the same format as Claude Desktop above. If it asks for single fields: the type is STDIO, the command is `npx` and the arguments are `-y github:Pankaj-kalra/ninesixteenai-mcp`. The app must run on your computer.
 
 </details>
 
