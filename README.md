@@ -210,6 +210,10 @@ The finished files go into a `NineSixteenAI` folder next to your video. Existing
 | `make_shorts` | Makes the MP4 files |
 | `job_status`, `cancel_job` | For longer work |
 
+## On Glama
+
+See the tools and the quality score of this server on its [Glama page](https://glama.ai/mcp/servers/Pankaj-kalra/ninesixteenai-mcp).
+
 ## Privacy
 
 The video work runs in ffmpeg and a hidden Chrome or Edge window on your computer. That window is blocked from contacting the internet. The pictures from `view_frames` and `preview_shorts` go to the AI app you use, so it can see them; its own privacy rules apply to those.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Pankaj-kalra/ninesixteenai-mcp",
+  "title": "NineSixteenAI",
+  "description": "Turn wide videos into 9:16 Shorts, Reels and TikToks on your own computer. Free, no watermark.",
+  "websiteUrl": "https://ninesixteenai.com/mcp/",
+  "repository": {
+    "url": "https://github.com/Pankaj-kalra/ninesixteenai-mcp",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ninesixteenai-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
