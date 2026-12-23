@@ -34,7 +34,7 @@ async function source(input) {
   return known.get(key)
 }
 
-const tempRoot = path.join(os.tmpdir(), `ninesixteen-mcp-${process.pid}`)
+const tempRoot = path.join(os.tmpdir(), `ninesixteenai-mcp-${process.pid}`)
 function tempDir() {
   fs.mkdirSync(tempRoot, { recursive: true })
   return fs.mkdtempSync(path.join(tempRoot, 'job-'))

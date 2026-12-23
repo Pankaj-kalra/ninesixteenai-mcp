@@ -1,10 +1,10 @@
 {
-  "name": "ninesixteen-mcp",
+  "name": "ninesixteenai-mcp",
   "version": "1.0.0",
   "description": "MCP server that turns wide videos into 9:16 Shorts, Reels and TikToks on your own computer. AI Smart Crop, AI Split Screen, text, music. Free, no account, no upload.",
   "type": "module",
   "bin": {
-    "ninesixteen-mcp": "src/index.js"
+    "ninesixteenai-mcp": "src/index.js"
   },
   "files": [
     "src",
@@ -25,7 +25,7 @@
   "homepage": "https://ninesixteenai.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Pankaj-kalra/ninesixteen-mcp.git"
+    "url": "git+https://github.com/Pankaj-kalra/ninesixteenai-mcp.git"
   },
   "keywords": [
     "mcp",

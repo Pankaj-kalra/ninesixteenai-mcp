@@ -4,7 +4,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import fs from 'node:fs'
 import { z } from 'zod'
-import { closeBrowser } from './browser.js'
+import { closeBrowser, withPage } from './browser.js'
 import { ffmpegPath } from './ffmpeg.js'
 import { cancelAll, getJob, startJob, waitFor } from './jobs.js'
 import { optionsShape, videoPath } from './schema.js'
@@ -13,7 +13,24 @@ import * as studio from './studio.js'
 const { version } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const WAIT = 45 // seconds a tool waits before it answers with a job number
 
-const server = new McpServer({ name: 'ninesixteen', title: 'NineSixteenAI', version, websiteUrl: 'https://ninesixteenai.com' }, {
+// npx ninesixteenai-mcp --setup: downloads what is needed and checks this computer, for people (not for AI apps).
+if (process.argv.includes('--setup')) {
+  try {
+    console.log('NineSixteenAI MCP: checking your computer. The first time can take a few minutes.')
+    await ffmpegPath()
+    console.log('  ffmpeg: OK')
+    await withPage({}, () => true)
+    console.log('  Chrome or Edge: OK')
+    console.log('Ready. Now connect your AI app: https://github.com/Pankaj-kalra/ninesixteenai-mcp#set-up')
+    await closeBrowser()
+    process.exit(0)
+  } catch (e) {
+    console.error('Not ready: ' + (e?.message ?? e))
+    process.exit(1)
+  }
+}
+
+const server = new McpServer({ name: 'ninesixteenai', title: 'NineSixteenAI', version, websiteUrl: 'https://ninesixteenai.com' }, {
   instructions:
     'Turns wide videos on this computer into vertical Shorts, Reels and TikToks. Nothing is uploaded. ' +
     'Good order: video_info, then view_frames or analyze_video to understand the video, then preview_shorts and LOOK at the pictures (faces cut off? text over a face?), fix the options, then make_shorts with the same options. ' +

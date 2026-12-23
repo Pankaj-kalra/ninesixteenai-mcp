@@ -72,7 +72,8 @@ async function start() {
       b.on('disconnected', () => (browser = null))
       return b
     } catch (e) {
-      last = e
+      // "not installed" says less than a browser that is there but would not start
+      if (!last || /doesn't exist|is not found/.test(String(last.message))) last = e
     }
   }
   throw new Error(`Google Chrome or Microsoft Edge is needed, and could not be started. Install one of them, or set NINESIXTEEN_BROWSER to its program file. (${String(last?.message ?? last).split('\n')[0]})`)

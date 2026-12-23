@@ -6,7 +6,7 @@ Turn wide videos into vertical Shorts, Reels and TikToks by asking your AI. Free
 
 ![Frames from a finished Short: the AI follows the karts, then switches to Split Screen](docs/example.jpg)
 
-This is the same video engine as the free website **[ninesixteenai.com](https://ninesixteenai.com)**, made for AI apps that support MCP, such as Claude Desktop, Claude Code and Cursor. No AI app? [Use the website](https://ninesixteenai.com): it does the same in your browser.
+This is the same video engine as the free website **[ninesixteenai.com](https://ninesixteenai.com)**, made for AI apps that support MCP: Claude, ChatGPT and Codex, Cursor (Grok Build), Antigravity, DeepSeek Harness, Gemini CLI, VS Code and others. No AI app? [Use the website](https://ninesixteenai.com): it does the same in your browser.
 
 ## What it can do
 
@@ -31,26 +31,131 @@ ffmpeg is downloaded for you the first time.
 
 ## Set up
 
-**Claude Desktop, Cursor and most other apps:** add this to the app's MCP settings file, then restart the app. In Claude Desktop: Settings → Developer → Edit Config.
+**1. Prepare your computer.** Run this once in a terminal and wait until it says "Ready". It downloads the video tools (about 150 MB) and checks that everything works.
+
+```
+npx -y ninesixteenai-mcp --setup
+```
+
+**2. Connect your AI app.** Open yours below.
+
+<details><summary><b>Claude Desktop</b></summary>
+
+Open Settings → Developer and click Edit Config. Add this to `claude_desktop_config.json`, save it, then quit Claude Desktop completely and open it again.
 
 ```json
 {
   "mcpServers": {
-    "ninesixteen": {
+    "ninesixteenai": {
       "command": "npx",
-      "args": ["-y", "ninesixteen-mcp"]
+      "args": ["-y", "ninesixteenai-mcp"]
     }
   }
 }
 ```
 
-**Claude Code:**
+</details>
+<details><summary><b>Claude Code</b></summary>
 
 ```
-claude mcp add ninesixteen -- npx -y ninesixteen-mcp
+claude mcp add --scope user ninesixteenai -- npx -y ninesixteenai-mcp
 ```
 
-The first start downloads about 120 MB and can take a few minutes. If your app gives up waiting, run `npx -y ninesixteen-mcp` once in a terminal, wait until it stops downloading, close it with Ctrl+C, and restart the app.
+Start Claude Code and type `/mcp` to check it.
+
+</details>
+<details><summary><b>ChatGPT desktop app and Codex</b></summary>
+
+Add this at the end of `.codex/config.toml` in your home folder, then restart the app. The ChatGPT desktop app, the Codex CLI and the Codex extension all use this file. It does not work on the ChatGPT website.
+
+```toml
+[mcp_servers.ninesixteenai]
+command = "npx"
+args = ["-y", "ninesixteenai-mcp"]
+startup_timeout_sec = 120
+```
+
+</details>
+<details><summary><b>Cursor (now called Grok Build)</b></summary>
+
+Add this to `.cursor/mcp.json` in your home folder (create the file if it isn't there). Then open Customize → MCPs and check that it is switched on.
+
+```json
+{
+  "mcpServers": {
+    "ninesixteenai": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "ninesixteenai-mcp"]
+    }
+  }
+}
+```
+
+</details>
+<details><summary><b>Google Antigravity</b></summary>
+
+Open Plugins → Installed, scroll to MCP Servers and click Copy Config File Path. Open that file, add this and save it. If the server doesn't show up under MCP Servers, restart Antigravity.
+
+```json
+{
+  "mcpServers": {
+    "ninesixteenai": {
+      "command": "npx",
+      "args": ["-y", "ninesixteenai-mcp"]
+    }
+  }
+}
+```
+
+</details>
+<details><summary><b>DeepSeek Harness</b></summary>
+
+Add this to `.dsh/cordis.patch.yml` in your home folder (create the file if it isn't there), then start DeepSeek Harness again. The normal DeepSeek chat can't use tools on your computer.
+
+```yaml
+- insert:
+    - id: ninesixteenai
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ninesixteenai
+        transport: stdio
+        command: npx
+        args: ['-y', 'ninesixteenai-mcp']
+```
+
+</details>
+<details><summary><b>Gemini CLI</b></summary>
+
+```
+gemini mcp add --scope user ninesixteenai npx -- -y ninesixteenai-mcp
+```
+
+Start Gemini CLI and type `/mcp` to check it.
+
+</details>
+<details><summary><b>VS Code (GitHub Copilot)</b></summary>
+
+Open the Command Palette, run "MCP: Open User Configuration", add this and save the file.
+
+```json
+{
+  "servers": {
+    "ninesixteenai": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "ninesixteenai-mcp"]
+    }
+  }
+}
+```
+
+</details>
+<details><summary><b>Another app</b></summary>
+
+Look for MCP in the app's settings. Most apps use the same format as Claude Desktop above. If it asks for single fields: the type is STDIO, the command is `npx` and the arguments are `-y ninesixteenai-mcp`. The app must run on your computer.
+
+</details>
 
 ## Try it
 
