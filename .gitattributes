@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wasm binary
+*.tflite binary
+*.woff2 binary
+*.jpg binary
+dist/** linguist-generated
+vendor/** linguist-vendored

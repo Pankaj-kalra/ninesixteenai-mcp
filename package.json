@@ -1,0 +1,78 @@
+{
+  "name": "ninesixteen-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that turns wide videos into 9:16 Shorts, Reels and TikToks on your own computer. AI Smart Crop, AI Split Screen, text, music. Free, no account, no upload.",
+  "type": "module",
+  "bin": {
+    "ninesixteen-mcp": "src/index.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "vendor",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY.md",
+    "licenses"
+  ],
+  "scripts": {
+    "bundle": "node scripts/build.mjs",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://ninesixteenai.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pankaj-kalra/ninesixteen-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "video",
+    "shorts",
+    "reels",
+    "tiktok",
+    "9:16",
+    "vertical-video",
+    "ffmpeg",
+    "smart-crop"
+  ],
+  "author": "Pankaj Kalra",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/archivo-black": "^5.3.0",
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/bangers": "^5.3.0",
+    "@fontsource/bebas-neue": "^5.3.0",
+    "@fontsource/bubblegum-sans": "^5.3.0",
+    "@fontsource/bungee": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/chewy": "^5.3.0",
+    "@fontsource/fredoka": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/lilita-one": "^5.3.0",
+    "@fontsource/luckiest-guy": "^5.3.0",
+    "@fontsource/merriweather": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/oswald": "^5.3.0",
+    "@fontsource/pacifico": "^5.3.0",
+    "@fontsource/permanent-marker": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/righteous": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@mediapipe/tasks-vision": "1.2.3",
+    "esbuild": "^0.28.2"
+  }
+}
